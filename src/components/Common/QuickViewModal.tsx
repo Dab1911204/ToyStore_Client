@@ -41,16 +41,16 @@ const QuickViewModal = () => {
         dispatch(updateproductDetails(product));
         openPreviewModal();
     };
-
+    console.log('Product in QuickViewModal:', product);
     // Add to cart
     const handleAddToCart = () => {
         dispatch(
             addItemToCart({
                 ...product,
-                id: Number(product.id),
+                id: product.id,
                 quantity: 1,
-                title: '',
-                discountedPrice: 0,
+                title: product.productName || '',
+                discountedPrice: discountedPrice || 0,
             })
         );
         closeModal();
@@ -61,10 +61,10 @@ const QuickViewModal = () => {
         dispatch(
             addItemToWishlist({
                 ...product,
-                id: Number(product.id),
+                id: product.id,
                 quantity: 1,
                 title: '',
-                discountedPrice: 0,
+                discountedPrice: discountedPrice || 0,
             })
         );
     };

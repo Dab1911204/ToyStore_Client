@@ -24,15 +24,18 @@ const ProductItem = ({ item }: { item: Product }) => {
             : '/images/noImage/error.png';
 
     // Determine if there's a discount and calculate percentage
-    const hasDiscount =
-        item.promotion &&
-        typeof item.promotion === 'object' &&
-        'discountedPrice' in item.promotion;
-    const discountedPrice = hasDiscount ? item.promotion.discountedPrice : null;
-    const discountPercentage =
-        hasDiscount && discountedPrice
-            ? Math.round(((item.price - discountedPrice) / item.price) * 100)
-            : 0;
+    const hasDiscount =item.promotion &&
+    typeof item.promotion === 'object' &&
+    'discountedPrice' in item.promotion &&
+    item.promotion.discountedPrice != null;
+
+    const discountedPrice = hasDiscount
+    ? Number(item.promotion.discountedPrice)
+    : Number(item.price);
+
+    const discountPercentage = hasDiscount
+    ? Math.round(((item.price - discountedPrice) / item.price) * 100)
+    : 0;
 
     // Format price to VND
     const formatPrice = (price: number) => {
@@ -56,12 +59,19 @@ const ProductItem = ({ item }: { item: Product }) => {
         dispatch(
             addItemToCart({
                 ...item,
-                id: Number(item.id),
+                id: item.id,
                 quantity: 1,
-                title: '',
-                discountedPrice: 0,
+                title: item.productName || '',
+                discountedPrice: discountedPrice || 0,
             })
         );
+        console.log('Added to cart:', {
+            ...item,
+            id: item.id,
+            quantity: 1,
+            title: item.productName || '',
+            discountedPrice: discountedPrice || 0,
+        });
     };
 
     // Add to wishlist
@@ -69,12 +79,19 @@ const ProductItem = ({ item }: { item: Product }) => {
         dispatch(
             addItemToWishlist({
                 ...item,
-                id: Number(item.id),
+                id: item.id,
                 quantity: 1,
-                title: '',
-                discountedPrice: 0,
+                title: item.productName || '',
+                discountedPrice: discountedPrice||0,
             })
         );
+        console.log('Added to cart:', {
+            ...item,
+            id: item.id,
+            quantity: 1,
+            title: item.productName || '',
+            discountedPrice: discountedPrice || 0,
+        });
     };
 
     // Update product details
