@@ -10,6 +10,7 @@ import { addItemToWishlist } from '@/redux/features/wishlist-slice';
 import { useModalContext } from '@/app/context/QuickViewModalContext';
 import { updateQuickView } from '@/redux/features/quickView-slice';
 import type { BestSellerProduct } from '../../../types/BestSellerProduct';
+import { it } from 'node:test';
 
 const FALLBACK_IMAGE = '/images/noImage/waiting.png';
 
@@ -42,11 +43,6 @@ const SingleItem: React.FC<{ item: BestSellerProduct }> = ({ item }) => {
 
     const coverImage = imageList[0] ?? FALLBACK_IMAGE;
     const productLink = item.slug ? `/shop-details/${item.slug}` : '#';
-    const numericId = useMemo(() => {
-        return item.id
-            .split('')
-            .reduce((acc, char) => acc + char.charCodeAt(0), 0);
-    }, [item.id]);
 
     const formattedPrice = useMemo(() => {
         const value = Number.isFinite(item.price) ? item.price : 0;
@@ -62,7 +58,7 @@ const SingleItem: React.FC<{ item: BestSellerProduct }> = ({ item }) => {
     const handleQuickViewUpdate = () => {
         dispatch(
             updateQuickView({
-                id: numericId,
+                id: item.id,
                 title: item.productName,
                 price: item.price,
                 discountedPrice: item.price,
@@ -86,7 +82,7 @@ const SingleItem: React.FC<{ item: BestSellerProduct }> = ({ item }) => {
     const handleAddToCart = () => {
         dispatch(
             addItemToCart({
-                id: numericId,
+                id: item.id,
                 title: item.productName,
                 price: item.price,
                 discountedPrice: item.price,
@@ -102,7 +98,7 @@ const SingleItem: React.FC<{ item: BestSellerProduct }> = ({ item }) => {
     const handleAddToWishlist = () => {
         dispatch(
             addItemToWishlist({
-                id: numericId,
+                id: item.id,
                 title: item.productName,
                 price: item.price,
                 discountedPrice: item.price,
